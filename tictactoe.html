@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Tic Tac Toe</title>
+
+<style>
+body{
+    background-color:#111;
+    font-family:Arial;
+    text-align:center;
+    color:white;
+}
+
+h1{
+    margin-top:30px;
+}
+
+.board{
+    width:300px;
+    margin:30px auto;
+    display:grid;
+    grid-template-columns:repeat(3,100px);
+    grid-gap:8px;
+}
+
+.cell{
+    width:100px;
+    height:100px;
+    background:#222;
+    border:2px solid #444;
+    font-size:40px;
+    font-weight:bold;
+    color:white;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:0.2s;
+}
+
+.cell:hover{
+    background:#333;
+}
+
+#result{
+    font-size:24px;
+    margin-top:20px;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>Tic Tac Toe</h1>
+
+<div class="board">
+<div class="cell" onclick="play(this)"></div>
+<div class="cell" onclick="play(this)"></div>
+<div class="cell" onclick="play(this)"></div>
+
+<div class="cell" onclick="play(this)"></div>
+<div class="cell" onclick="play(this)"></div>
+<div class="cell" onclick="play(this)"></div>
+
+<div class="cell" onclick="play(this)"></div>
+<div class="cell" onclick="play(this)"></div>
+<div class="cell" onclick="play(this)"></div>
+</div>
+
+<div id="result"></div>
+
+<script>
+
+let player="X";
+let gameOver=false;
+
+function play(cell){
+
+if(cell.innerHTML!="" || gameOver)
+return;
+
+cell.innerHTML=player;
+
+checkWinner();
+
+player = player=="X" ? "O" : "X";
+}
+
+function checkWinner(){
+
+let cells=document.getElementsByClassName("cell");
+
+let winPatterns=[
+[0,1,2],
+[3,4,5],
+[6,7,8],
+[0,3,6],
+[1,4,7],
+[2,5,8],
+[0,4,8],
+[2,4,6]
+];
+
+for(let i=0;i<winPatterns.length;i++){
+
+let a=cells[winPatterns[i][0]].innerHTML;
+let b=cells[winPatterns[i][1]].innerHTML;
+let c=cells[winPatterns[i][2]].innerHTML;
+
+if(a!="" && a==b && b==c){
+document.getElementById("result").innerHTML="Player "+a+" Wins!";
+gameOver=true;
+}
+}
+
+}
+
+</script>
+
+</body>
+</html>
